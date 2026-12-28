@@ -43,6 +43,10 @@
                 type: Number,
                 default: DEFAULT_WIDTH_HEIGHT
             },
+            emitOnRelease: {
+                type: Boolean,
+                default: false
+            },
             disabled: {
                 required: false,
                 type: Boolean,
@@ -375,15 +379,18 @@
                 // Draw markers
                 this.drawMarkers();
 
-                if (!noEmit) {
-                    // Emit color
-                    this.$emit('input', this.color);
-                    /**
-                     * @deprecated since: 0.4.0, remove in: 1.0.0, https://github.com/stijlbreuk/vue-color-picker-wheel/issues/6
-                     */
-                    this.$emit('colorChange', this.color);
-                    this.$emit('color-change', this.color);
+                if (!noEmit && !(this.emitOnRelease && this.dragging)) {
+                    this.emitColor();
                 }
+            },
+            emitColor() {
+                // Emit color
+                this.$emit('input', this.color);
+                /**
+                 * @deprecated since: 0.4.0, remove in: 1.0.0, https://github.com/stijlbreuk/vue-color-picker-wheel/issues/6
+                 */
+                this.$emit('colorChange', this.color);
+                this.$emit('color-change', this.color);
             },
             widgetCoords(event) {
                 return {
@@ -434,7 +441,9 @@
                 // Uncapture mouse
                 document.removeEventListener('mousemove', this.mousemove);
                 document.removeEventListener('mouseup', this.mouseup);
+                const emit = this.dragging && this.emitOnRelease;
                 this.dragging = false;
+                if (emit) this.emitColor();
             },
             /* Constious color utility functions */
             dec2hex(x) {

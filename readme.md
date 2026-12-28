@@ -82,6 +82,7 @@ In a script tag, this loads the component using the global Vue instance.
 | ---------- | ------------------------------------------------------- | ----------------------- | ------- | -------------------- |
 | width      | The width of the color picker                           | Number                  | 300     | :width="400"         |
 | height     | The height of the color picker                          | Number                  | 300     | :height="400"        |
+| emit-on-release | Emit input and color-change only on mouseup while dragging | Boolean | false | :emit-on-release="true" |
 | disabled   | Whether or not the color picker should be disabled      | Boolean                 | false   | :disabled="false"    |
 | v-model    | v-model to create two-way data binding for color        | String (hex color code) | none    | v-model="color"      |
 | startColor | The color that is selected when opening the colorpicker | String (hex color code) | none    | startColor="#ffffff" |
