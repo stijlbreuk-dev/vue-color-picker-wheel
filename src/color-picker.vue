@@ -17,6 +17,7 @@
                 @touchstart="touchHandleStart"
                 @touchmove="touchHandleMove"
                 @touchend="touchHandleEnd"
+                @touchcancel="touchHandleEnd"
                 ref="farbtastic-overlay"
                 class="farbtastic-overlay"
                 :style="{width, height}"
@@ -379,7 +380,7 @@
                 // Draw markers
                 this.drawMarkers();
 
-                if (!noEmit && !(this.emitOnRelease && this.dragging)) {
+                if (!noEmit && !(this.emitOnRelease && (this.dragging || this.touchHandled))) {
                     this.emitColor();
                 }
             },
@@ -582,6 +583,7 @@
                 }
                 // Unset the flag to allow other widgets to inherit the touch event
                 this.touchHandled = false;
+                if (this.emitOnRelease && this._touchMoved) this.emitColor();
             }
         }
     };
